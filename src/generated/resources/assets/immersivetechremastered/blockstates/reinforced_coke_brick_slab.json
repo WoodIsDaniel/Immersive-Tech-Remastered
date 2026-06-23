@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "immersivetechremastered:block/reinforced_coke_brick_slab"
+    },
+    "type=double": {
+      "model": "immersivetechremastered:block/reinforced_coke_brick"
+    },
+    "type=top": {
+      "model": "immersivetechremastered:block/reinforced_coke_brick_slab_top"
+    }
+  }
+}

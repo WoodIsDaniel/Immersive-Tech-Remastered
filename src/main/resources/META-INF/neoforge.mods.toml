@@ -1,0 +1,39 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="GPL-3.0"
+
+[[mods]]
+modId="immersivetechremastered"
+version="1.0"
+displayName="Immersive Tech Remastered"
+authors="WoodIsDaniel"
+credit="FerroO2000"
+description='''
+Immersive Tech for 1.21.1.
+Batteries not included.
+'''
+logoFile="icon.png"
+
+# Dependency for Immersive Engineering
+[[dependencies.immersivetechremastered]]
+modId = "immersiveengineering"
+type = "required"
+versionRange = "[12.4.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Dependency for Minecraft
+[[dependencies.immersivetechremastered]]
+modId="minecraft"
+type="required"
+versionRange="[1.21, 1.21.1)"
+ordering="AFTER"
+side="BOTH"
+
+# Dependency for Neoforge
+[[dependencies.immersivetechremastered]]
+modId="neoforge"
+type="required"
+versionRange="[21.0.167,)"
+ordering="AFTER"
+side="BOTH"

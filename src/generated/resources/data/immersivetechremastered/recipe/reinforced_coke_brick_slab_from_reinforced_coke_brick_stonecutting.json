@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "immersivetechremastered:reinforced_coke_brick"
+  },
+  "result": {
+    "count": 2,
+    "id": "immersivetechremastered:reinforced_coke_brick_slab"
+  }
+}
