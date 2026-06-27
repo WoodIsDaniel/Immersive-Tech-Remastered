@@ -1,7 +1,8 @@
 package woodisdaniel.immersivetechremastered;
 
-import net.minecraft.world.item.CreativeModeTabs;
-
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -16,8 +17,10 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import woodisdaniel.immersivetechremastered.common.blockentity.ModBlockEntities;
+import woodisdaniel.immersivetechremastered.gui.menu.ModMenus;
+import woodisdaniel.immersivetechremastered.gui.screen.AdvancedCokeOvenScreen;
 import woodisdaniel.immersivetechremastered.common.ModCreativeModeTabs;
 import woodisdaniel.immersivetechremastered.common.block.ModBlocks;
 import woodisdaniel.immersivetechremastered.common.item.ModItems;
@@ -31,22 +34,30 @@ public class ImmersiveTechRemastered {
     // The constructor for the mod class is the first code that is run when your mod is loaded.
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public ImmersiveTechRemastered(IEventBus modEventBus, ModContainer modContainer) {
-        // Register the commonSetup method for modloading
+        // Core Setup
         modEventBus.addListener(this::commonSetup);
 
-        // Register ourselves for server and other game events we are interested in.
-        // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
-        // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
+        // Game Events
         NeoForge.EVENT_BUS.register(this);
 
-        // Register the item to a creative tab
-        modEventBus.addListener(this::addCreative);
+        // Config
+        modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
+        // Creative Tabs
+        ModCreativeModeTabs.register(modEventBus);
+
+        // Register Items, Blocks, Fluids, BlockEntities, Multiblocks, Menus, Recipes.
         ModItems.register(modEventBus);
 
         ModBlocks.register(modEventBus);
 
-        ModCreativeModeTabs.register(modEventBus);
+        ModMenus.register(modEventBus);
+
+        ModBlockEntities.register(modEventBus);
+
+        //ModMultiblockLogics.init(modEventBus);
+
+        //ModRecipeTypes.init(modEventBus);
 
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
@@ -54,13 +65,6 @@ public class ImmersiveTechRemastered {
 
     private void commonSetup(FMLCommonSetupEvent event) {
 
-    }
-
-    // Add the example block item to the building blocks tab
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if(event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            //event.accept(ModItems.RUBY);
-        }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
@@ -75,6 +79,13 @@ public class ImmersiveTechRemastered {
         @SubscribeEvent
         static void onClientSetup(FMLClientSetupEvent event) {
 
+        }
+
+        // Register Screens
+        @SubscribeEvent
+        public static void registerScreens(RegisterMenuScreensEvent event) {
+            event.register(ModMenus.ADVANCED_COKE_OVEN_MENU.get(), AdvancedCokeOvenScreen::new);
+            //event.register(ModMenuTypes.DISTILLER_MENU.getType(), DistillerScreen::new);
         }
     }
 }

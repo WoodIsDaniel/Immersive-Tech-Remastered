@@ -25,6 +25,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModBlocks.REINFORCED_COKE_BRICK_SLAB);
                         output.accept(ModItems.SALT);
 
+                        output.accept(ModBlocks.ADVANCED_COKE_OVEN);
+
                     }).build());
 
     public static void register(IEventBus eventBus) {

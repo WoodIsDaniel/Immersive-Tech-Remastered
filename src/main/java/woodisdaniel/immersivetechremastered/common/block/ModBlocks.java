@@ -26,6 +26,15 @@ public class ModBlocks {
             () -> new SlabBlock(BlockBehaviour.Properties.of()
                     .strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.NETHER_BRICKS)));
 
+    public static final DeferredBlock<Block> ADVANCED_COKE_OVEN = registerBlock("advanced_coke_oven",
+            () -> new AdvancedCokeOvenBlock(BlockBehaviour.Properties.of().noOcclusion()
+                    .strength(1.5F, 6.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.NETHER_BRICKS)
+            ));
+
+
+
     private static <T extends Block> DeferredBlock<T> registerBlock (String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
         registerBlockItem(name, toReturn);
